@@ -1,0 +1,106 @@
+datasource db {
+  provider = "sqlite"
+  url      = env("DATABASE_URL")
+}
+
+
+generator client {
+  provider = "prisma-client-js"
+}
+
+enum TopicPhase {
+  PRETEST
+  STUDY
+  RECALL
+  QUIZ
+  COMPLETE
+}
+
+model Topic {
+  id             String        @id @default(uuid())
+  title          String
+  description    String        @default("")
+  difficulty     Int           @default(3)
+  easinessFactor Float         @default(2.5)
+  interval       Int           @default(0)
+  repetitions    Int           @default(0)
+  nextReviewDate DateTime      @default(now())
+  isUnlocked     Boolean       @default(false)
+  currentPhase   TopicPhase    @default(PRETEST)
+  masteryScore   Float         @default(0)
+  position       Int           @default(0)
+  reviewDate1    DateTime?
+  reviewDate2    DateTime?
+  reviewDate3    DateTime?
+  createdAt      DateTime      @default(now())
+  logs           ReviewLog[]
+  flashcards     Flashcard[]
+  quizAttempts   QuizAttempt[]
+  recallAttempts RecallAttempt[]
+}
+
+model ReviewLog {
+  id           String   @id @default(uuid())
+  topicId      String
+  topic        Topic    @relation(fields: [topicId], references: [id])
+  qualityScore Int
+  createdAt    DateTime @default(now())
+}
+
+model Flashcard {
+  id        String   @id @default(uuid())
+  topicId   String
+  topic     Topic    @relation(fields: [topicId], references: [id])
+  front     String
+  back      String
+  createdAt DateTime @default(now())
+}
+
+model QuizAttempt {
+  id        String   @id @default(uuid())
+  topicId   String
+  topic     Topic    @relation(fields: [topicId], references: [id])
+  score     Int
+  passed    Boolean
+  createdAt DateTime @default(now())
+}
+
+model RecallAttempt {
+  id          String   @id @default(uuid())
+  topicId     String
+  topic       Topic    @relation(fields: [topicId], references: [id])
+  summaryText String
+  aiScore     Float
+  aiFeedback  String
+  createdAt   DateTime @default(now())
+}
+
+model CatalogCourse {
+  id          String           @id @default(uuid())
+  title       String
+  subject     String
+  description String
+  difficulty  Int              @default(3)
+  chapters    CatalogChapter[]
+  createdAt   DateTime         @default(now())
+}
+
+model CatalogChapter {
+  id          String         @id @default(uuid())
+  courseId    String
+  course      CatalogCourse  @relation(fields: [courseId], references: [id])
+  title       String
+  description String         @default("")
+  position    Int            @default(0)
+  topics      CatalogTopic[]
+}
+
+model CatalogTopic {
+  id          String         @id @default(uuid())
+  chapterId   String
+  chapter     CatalogChapter @relation(fields: [chapterId], references: [id])
+  title       String
+  description String         @default("")
+  difficulty  Int            @default(3)
+  position    Int            @default(0)
+}

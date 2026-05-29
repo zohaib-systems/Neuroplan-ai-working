@@ -1,36 +1,51 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# NeuroPlan AI
 
-## Getting Started
+NeuroPlan AI turns syllabi into structured learning journeys powered by AI and the SM-2 spaced repetition algorithm. The app includes a multi-phase study flow, an AI syllabus parser, a course catalog, and a retention-focused dashboard.
 
-First, run the development server:
+## Requirements
+
+- Node.js 20+
+- PostgreSQL database
+- Gemini API key
+
+## Setup
+
+1) Install dependencies:
+
+```bash
+npm install
+```
+
+2) Create a `.env` file (use `.env.example` as a template):
+
+```bash
+DATABASE_URL="postgresql://USER:PASSWORD@HOST:PORT/DATABASE"
+GEMINI_API_KEY="your-gemini-api-key"
+GEMINI_MODEL="gemini-2.5-flash"
+```
+
+3) Generate the Prisma client and push the schema:
+
+```bash
+npm run db:generate
+npm run db:push
+```
+
+4) Seed the course catalog (optional but recommended):
+
+```bash
+npm run db:seed
+```
+
+5) Start the dev server:
 
 ```bash
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Open http://localhost:3000 to view the app.
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+## Deployment Notes
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
-
-## Learn More
-
-To learn more about Next.js, take a look at the following resources:
-
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
-
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
-
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+- Ensure the production environment includes `DATABASE_URL`, `GEMINI_API_KEY`, and `GEMINI_MODEL`.
+- Run `npm run db:generate` during build and ensure migrations are applied.
