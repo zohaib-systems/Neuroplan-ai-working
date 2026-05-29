@@ -5,7 +5,7 @@ NeuroPlan AI turns syllabi into structured learning journeys powered by AI and t
 ## Requirements
 
 - Node.js 20+
-- PostgreSQL database
+- SQLite database (local file)
 - Gemini API key
 
 ## Setup
@@ -16,10 +16,10 @@ NeuroPlan AI turns syllabi into structured learning journeys powered by AI and t
 npm install
 ```
 
-2) Create a `.env` file (use `.env.example` as a template):
+2) Create a `.env` file (you can use these as default values):
 
 ```bash
-DATABASE_URL="postgresql://USER:PASSWORD@HOST:PORT/DATABASE"
+DATABASE_URL="file:./dev.db"
 GEMINI_API_KEY="your-gemini-api-key"
 GEMINI_MODEL="gemini-2.5-flash"
 ```

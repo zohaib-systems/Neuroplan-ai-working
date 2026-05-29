@@ -256,7 +256,7 @@ export default function Home() {
             {[
               {
                 title: "AI-Powered Parsing",
-                desc: "Upload any syllabus. Gemini extracts topics, difficulty, and sequencing.",
+                desc: "Upload any syllabus. AI extracts topics, difficulty, and sequencing.",
                 icon: FileText,
               },
               {
